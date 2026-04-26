@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clinical Intake</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>Clinical Intake</h1>
+        </div>
+        <div class="header-right">
+          <div class="mode-toggle" role="tablist" aria-label="Interaction mode">
+            <button data-mode="text" class="mode-btn active" type="button" role="tab">Text</button>
+            <button data-mode="voice" class="mode-btn" type="button" role="tab">Voice</button>
+          </div>
+          <button id="reset-btn" class="ghost" type="button" title="Reset session">Reset</button>
+        </div>
+      </header>
+
+      <section id="chat" class="chat" aria-live="polite"></section>
+
+      <section id="summary" class="summary hidden" aria-live="polite">
+        <h2>Clinical Summary</h2>
+        <pre id="summary-text"></pre>
+      </section>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <!-- TEXT MODE -->
+      <form id="composer" class="composer text-mode">
+        <input
+          id="message"
+          type="text"
+          placeholder="Describe what's bothering you…"
+          autocomplete="off"
+          required
+        />
+        <button id="send-btn" class="send" type="submit">Send</button>
+      </form>
+
+      <!-- VOICE MODE -->
+      <div id="voice-panel" class="voice-panel hidden">
+        <button id="mic-btn" class="voice-orb idle" type="button" aria-label="Start conversation">
+          <span class="orb-glow" aria-hidden="true"></span>
+          <span class="orb-bars" id="orb-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+        <p id="voice-hint" class="voice-hint">Tap the orb to begin the call</p>
+      </div>
+
+      <button id="finalize-btn" class="finalize" type="button">Finalize Summary</button>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
